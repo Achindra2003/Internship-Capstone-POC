@@ -62,6 +62,14 @@ export default function App() {
     setCostOpen(false);
   };
 
+  const backScreenMap: Partial<Record<JourneyScreen, JourneyScreen>> = {
+    visions: 'intake',
+    plan: 'visions',
+    style: 'plan',
+    export: 'style',
+  };
+  const appShellOnBack = backScreenMap[screen] ? () => navigate(backScreenMap[screen]!) : undefined;
+
   const handleGenerationComplete = useCallback((data: { layouts: LayoutResult[]; rankings: any[] }) => {
     setGeneratedLayouts(data);
     navigate('visions');
@@ -194,6 +202,7 @@ export default function App() {
       costOpen={costOpen}
       onCostOpen={() => setCostOpen(true)}
       onCostClose={() => setCostOpen(false)}
+      onBack={appShellOnBack}
     >
       {content}
     </AppShell>

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\achindras\\\\Documents\\\\Capstone Project Research\\\\core-engine-poc\\\\src\" -Recurse -Directory)",
+      "Bash(Select-Object FullName)"
+    ]
+  }
+}

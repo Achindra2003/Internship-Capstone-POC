@@ -14,6 +14,7 @@ interface AppShellProps {
   costOpen: boolean;
   onCostOpen: () => void;
   onCostClose: () => void;
+  onBack?: () => void;
 }
 
 export default function AppShell({
@@ -24,7 +25,8 @@ export default function AppShell({
   costSummary,
   costOpen,
   onCostOpen,
-  onCostClose
+  onCostClose,
+  onBack,
 }: AppShellProps) {
   const isFullWidthScreen = screen === 'plan' || screen === 'style' || screen === 'visions' || screen === 'generating';
   const isFixedViewportScreen = screen === 'plan' || screen === 'style' || screen === 'generating';
@@ -39,42 +41,55 @@ export default function AppShell({
           borderBottom: '1px solid var(--n-200)',
           background: 'rgba(250,250,248,0.92)',
           backdropFilter: 'blur(12px)',
-          padding: '0 40px',
+          padding: '0 32px',
           height: 56,
           display: 'flex',
           alignItems: 'center',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', maxWidth: 1440, margin: '0 auto' }}>
-          {/* Nirmit wordmark */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-            <div style={{
-              fontFamily: 'var(--f-display)',
-              fontSize: '1.375rem',
-              fontWeight: 600,
-              letterSpacing: '0.08em',
-              color: 'var(--brand)',
-              lineHeight: 1
-            }}>
-              Nirmit
-            </div>
-            <div style={{
-              fontFamily: 'var(--f-body)',
-              fontSize: '0.625rem',
-              fontWeight: 500,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase' as const,
-              color: 'var(--n-400)'
-            }}>
-              Interior Planning
-            </div>
+          {/* Left: Back button + Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 200 }}>
+            {onBack && (
+              <button
+                type="button"
+                onClick={onBack}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 5,
+                  padding: '6px 16px', borderRadius: 9999,
+                  border: '1px solid var(--n-300)',
+                  background: 'white',
+                  color: 'var(--n-600)',
+                  fontSize: 13,
+                  fontFamily: 'var(--f-body)',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                  transition: 'all 180ms ease',
+                  whiteSpace: 'nowrap',
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
+                }}
+                onMouseOver={e => {
+                  e.currentTarget.style.borderColor = 'var(--brand)';
+                  e.currentTarget.style.color = 'var(--brand)';
+                  e.currentTarget.style.transform = 'translateX(-2px)';
+                }}
+                onMouseOut={e => {
+                  e.currentTarget.style.borderColor = 'var(--n-300)';
+                  e.currentTarget.style.color = 'var(--n-600)';
+                  e.currentTarget.style.transform = 'translateX(0)';
+                }}
+              >
+                ← Back
+              </button>
+            )}
+            <img src="/nirmit-logo.svg" alt="Nirmit" style={{ height: 28, width: 'auto', opacity: 0.9 }} />
           </div>
 
-          {/* Progress trail */}
+          {/* Center: Progress trail */}
           <ProgressTrail currentStep={currentStep} />
 
-          {/* Spacer */}
-          <div style={{ width: 120 }} />
+          {/* Right: balance spacer */}
+          <div style={{ minWidth: 200 }} />
         </div>
       </header>
 

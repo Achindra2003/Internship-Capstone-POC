@@ -227,43 +227,48 @@ export default function ExportScreen({ selectedVibe, city, summary, onBack, onSt
 
       {/* CTAs */}
       <div style={{ maxWidth: 880, margin: '24px auto 0', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
-        {/* Primary: Generate Scope or Show Ready */}
-        <button type="button" onClick={ready ? undefined : handleGenerateScope} disabled={generating}
-          className="btn-primary"
-          style={{ padding: '14px 40px', fontSize: 15, opacity: generating ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 10 }}>
-          {generating && <span style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.7s linear infinite', display: 'inline-block' }} />}
-          {generating ? 'AI writing scope…' : ready ? '✓ Scope Generated' : '🪄 Generate Scope with AI'}
-        </button>
 
-        {/* Secondary: PDF + Share (only after ready) */}
-        {ready && (
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <button type="button" onClick={handleDownloadPDF} disabled={pdfLoading}
-              style={{
-                padding: '12px 28px', borderRadius: 9999, border: '1px solid var(--brand)',
-                background: 'white', color: 'var(--brand)', fontSize: 14, cursor: 'pointer',
-                fontFamily: 'var(--f-body)', fontWeight: 500,
-              }}>
-              {pdfLoading ? 'Generating PDF...' : '📄 Download PDF Quote'}
-            </button>
-            <button type="button" onClick={handleShare}
-              style={{
-                padding: '12px 28px', borderRadius: 9999, border: '1px solid var(--n-300)',
-                background: 'white', color: 'var(--n-600)', fontSize: 14, cursor: 'pointer',
-                fontFamily: 'var(--f-body)', fontWeight: 500,
-              }}>
-              {shareUrl ? '📋 Link Copied' : '🔗 Share with Contractor'}
-            </button>
-          </div>
-        )}
+        {/* Primary: Download + Share — always available */}
+        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button type="button" onClick={handleDownloadPDF} disabled={pdfLoading}
+            className="btn-primary"
+            style={{ padding: '13px 32px', fontSize: 15, display: 'flex', alignItems: 'center', gap: 8, opacity: pdfLoading ? 0.7 : 1 }}>
+            {pdfLoading && <span style={{ width: 14, height: 14, border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.7s linear infinite', display: 'inline-block' }} />}
+            {pdfLoading ? 'Generating PDF...' : '📄 Download PDF Quote'}
+          </button>
+          <button type="button" onClick={handleShare}
+            style={{ padding: '13px 32px', borderRadius: 9999, border: '1px solid var(--n-300)', background: 'white', color: 'var(--n-600)', fontSize: 15, cursor: 'pointer', fontFamily: 'var(--f-body)', fontWeight: 500 }}>
+            {shareUrl ? '📋 Link Copied' : '🔗 Share with Contractor'}
+          </button>
+        </div>
 
-        <div style={{ display: 'flex', gap: 16, marginTop: 8 }}>
+        {/* Optional: Generate AI Scope */}
+        <div style={{ marginTop: 4, padding: '12px 20px', borderRadius: 14, border: '1px solid var(--n-200)', background: 'white', maxWidth: 520, width: '100%', textAlign: 'center' }}>
+          {!ready ? (
+            <>
+              <div style={{ fontSize: 12, color: 'var(--n-500)', marginBottom: 8, fontFamily: 'var(--f-body)' }}>
+                Optional: add a contractor-ready scope of work
+              </div>
+              <button type="button" onClick={handleGenerateScope} disabled={generating}
+                style={{ padding: '9px 24px', borderRadius: 9999, border: '1px solid rgba(200,169,110,0.5)', background: 'transparent', color: 'var(--brand)', fontSize: 13, cursor: 'pointer', fontFamily: 'var(--f-body)', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: 7, opacity: generating ? 0.7 : 1 }}>
+                {generating && <span style={{ width: 12, height: 12, border: '2px solid rgba(28,25,23,0.2)', borderTopColor: 'var(--brand)', borderRadius: '50%', animation: 'spin 0.7s linear infinite', display: 'inline-block' }} />}
+                {generating ? 'AI writing scope…' : '🪄 Generate Scope with AI'}
+              </button>
+            </>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 13, color: 'var(--ok-text)', fontFamily: 'var(--f-body)', fontWeight: 500 }}>
+              <span style={{ color: '#22c55e', fontSize: 16 }}>✓</span> Scope added to your brief — it'll appear in the PDF
+            </div>
+          )}
+        </div>
+
+        <div style={{ display: 'flex', gap: 16, marginTop: 4 }}>
           <button type="button" onClick={onBack} style={{ background: 'none', border: 'none', fontSize: 13, color: 'var(--n-400)', cursor: 'pointer', textDecoration: 'underline' }}>Back to Style</button>
           <button type="button" onClick={onStartOver} style={{ background: 'none', border: 'none', fontSize: 13, color: 'var(--n-400)', cursor: 'pointer', textDecoration: 'underline' }}>Start a new room</button>
         </div>
 
         {shareUrl && (
-          <div style={{ marginTop: 8, padding: '8px 16px', background: 'var(--ok-bg)', border: '1px solid var(--ok-border)', borderRadius: 8, fontSize: 11, color: 'var(--ok-text)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <div style={{ marginTop: 4, padding: '8px 16px', background: 'var(--ok-bg)', border: '1px solid var(--ok-border)', borderRadius: 8, fontSize: 11, color: 'var(--ok-text)', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             Share link: {shareUrl}
           </div>
         )}
